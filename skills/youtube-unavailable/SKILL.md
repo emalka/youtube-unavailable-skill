@@ -403,12 +403,10 @@ sentence are the whole report.
   location and sign-in state, so a signed-out run can differ from what the
   playlist owner sees. Such entries are marked `viewerDependent`.
 - Since the check became a single command, it has been run on four complete
-  playlists in which every entry played, and its failure handling was tested
-  on known dead videos one by one. It has not yet met a live playlist with
-  dead or hidden entries, so the "Show unavailable videos" click has not been
-  exercised in this version (the same click worked in the earlier one). The
-  script stops with an error if YouTube reports hidden videos that it could
-  not reveal.
+  playlists in which every entry played and on two that each had one dead
+  entry, and its failure handling was tested on known dead videos one by one.
+  It has not yet met a live playlist with many dead entries. The script stops
+  with an error if YouTube reports hidden videos that it could not reveal.
 - YouTube's bot check appears now and then. Affected entries are retried and,
   if still unanswered, reported as not tested. A run over many playlists makes
   more requests and meets it more often.

@@ -195,6 +195,11 @@ default then; the 190-entry playlist took 173 seconds. With the present
 default of one tab, a 49-entry playlist took 150 seconds and gave the same
 result as a four-tab run of the same playlist.
 
+**Live playlists with dead entries.** Two more public playlists, of 49 and
+129 entries, each still had one entry that did not play. The check clicked
+"Show unavailable videos" on both, tested every entry, and reported exactly
+those two: one blocked by country and one deleted. Nothing was left untested.
+
 **Known dead videos.** Earlier checks of the same playlists had found nine
 entries that did not play. Six of those videos were then used as fixed test
 cases, covering five categories: deleted, blocked for a copyright claim,
@@ -227,11 +232,9 @@ What has not been tested:
 
 - Any agent other than the one used for testing (Claude Code), and operating
   systems other than macOS.
-- A playlist that still had dead or hidden entries, checked from start to
-  finish with the current version. By the time it was finished, the test
-  playlists had been repaired. In particular, revealing YouTube's hidden
-  entries ("Show unavailable videos") worked in the previous version and uses
-  the same code, but has not been exercised since.
+- A playlist with several dead entries, checked from start to finish with
+  the current version. The live playlists that still had dead entries had one
+  each, and their songs were not identified as part of that test.
 - Private videos, members-only videos and player errors. Their rules follow
   YouTube's usual wording.
 - The web-search fallback for videos the Wayback Machine never archived.
