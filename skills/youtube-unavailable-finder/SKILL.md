@@ -1,9 +1,9 @@
 ---
-name: youtube-unavailable
+name: youtube-unavailable-finder
 description: Find the unavailable, private and unplayable videos in one or more YouTube playlists and identify which song each one was (performer and song name). Use when the user gives one or several YouTube playlist URLs or IDs and wants to know which entries are dead, removed, private, blocked or otherwise will not play, or what a dead YouTube video used to be.
 ---
 
-# YouTube Unavailable
+# YouTube Unavailable Finder
 
 Given one or more YouTube playlists, find every entry that cannot be played and why
 (Steps 1 to 3), then identify the performer and song name of each one

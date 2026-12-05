@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildResult, buildRun, uniqueEntries, exitCode } from '../skills/youtube-unavailable/scripts/lib/result.mjs';
+import { buildResult, buildRun, uniqueEntries, exitCode } from '../skills/youtube-unavailable-finder/scripts/lib/result.mjs';
 
 const playlist = {
   list: 'PLx', title: 'Demo', hiddenNote: '', shownUnavailable: true,

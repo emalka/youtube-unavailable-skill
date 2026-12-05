@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { playlistId, parseArgs } from '../skills/youtube-unavailable/scripts/lib/args.mjs';
+import { playlistId, parseArgs } from '../skills/youtube-unavailable-finder/scripts/lib/args.mjs';
 
 const ID = 'PLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1';
 test('playlist link', () => assert.equal(playlistId(`https://www.youtube.com/playlist?list=${ID}`), ID));
@@ -14,7 +14,7 @@ test('options', () => assert.deepEqual(parseArgs(['X', '--out', 'r.json', '--con
 test('link without https://', () => assert.equal(playlistId(`www.youtube.com/playlist?list=${ID}`), ID));
 test('watch link without https://', () => assert.equal(playlistId(`youtube.com/watch?v=aaaaaaaaaaa&list=${ID}`), ID));
 
-import { playlistIds } from '../skills/youtube-unavailable/scripts/lib/args.mjs';
+import { playlistIds } from '../skills/youtube-unavailable-finder/scripts/lib/args.mjs';
 const ID2 = 'PLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa2';
 test('several playlists keep their order', () =>
   assert.deepEqual(playlistIds([ID, `https://www.youtube.com/playlist?list=${ID2}`]),

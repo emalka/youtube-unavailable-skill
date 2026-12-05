@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { classify } from '../skills/youtube-unavailable/scripts/lib/classify.mjs';
+import { classify } from '../skills/youtube-unavailable-finder/scripts/lib/classify.mjs';
 
 const r = (o) => ({ ok: false, status: 'UNPLAYABLE', reason: 'Video unavailable', errText: '', hasTitle: true, ...o });
 const cat = (o) => classify(r(o)).category;

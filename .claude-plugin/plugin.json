@@ -1,5 +1,5 @@
 {
-  "name": "youtube-unavailable",
+  "name": "youtube-unavailable-finder",
   "version": "2.1.0",
   "description": "Find the videos in YouTube playlists that no longer play and identify which song each one was",
   "author": { "name": "Eli Malka" },

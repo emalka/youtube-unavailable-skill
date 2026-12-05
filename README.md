@@ -1,4 +1,4 @@
-# YouTube Unavailable Skill
+# YouTube Unavailable Finder
 
 An agent skill that checks one or more YouTube playlists for videos that no
 longer play and works out which song each one was.
@@ -39,14 +39,14 @@ This README writes that location as `<agent_home>/skills/`, so the installed
 skill is at:
 
 ```
-<agent_home>/skills/youtube-unavailable/
+<agent_home>/skills/youtube-unavailable-finder/
 ```
 
 `<agent_home>` depends on the agent you use. With Claude Code, taken here as
 the example, it is `.claude`, which gives
-`.claude/skills/youtube-unavailable/` inside a project or
-`~/.claude/skills/youtube-unavailable/` for every project. In this repository
-the skill is stored at `skills/youtube-unavailable/`.
+`.claude/skills/youtube-unavailable-finder/` inside a project or
+`~/.claude/skills/youtube-unavailable-finder/` for every project. In this repository
+the skill is stored at `skills/youtube-unavailable-finder/`.
 
 The skill has one dependency (`playwright-core`, which drives the Chrome you
 already have; it downloads no browser). The install script below installs it.
@@ -80,10 +80,10 @@ plugin marketplace. Inside Claude Code:
 
 ```
 /plugin marketplace add emalka/youtube-unavailable-finder
-/plugin install youtube-unavailable@youtube-unavailable-finder
+/plugin install youtube-unavailable-finder@youtube-unavailable-finder
 ```
 
-To install by hand, copy the `skills/youtube-unavailable` folder to
+To install by hand, copy the `skills/youtube-unavailable-finder` folder to
 `<agent_home>/skills/` and run `npm install` inside it.
 
 ## Usage
@@ -103,7 +103,7 @@ https://www.youtube.com/playlist?list=<PLAYLIST_ID_1>
 https://www.youtube.com/playlist?list=<PLAYLIST_ID_2>
 ```
 
-If your agent lets you call a skill by name, call `youtube-unavailable` with
+If your agent lets you call a skill by name, call `youtube-unavailable-finder` with
 the links. Three link forms work: a `playlist?list=...` link, a
 `watch?v=...&list=...` link copied while playing the playlist, or the bare
 playlist ID.
@@ -163,7 +163,7 @@ failed entry, its category and the entries that play. Replace `<agent_home>`
 with your agent's folder, for example `.claude`:
 
 ```bash
-node <agent_home>/skills/youtube-unavailable/scripts/check_playlist.mjs \
+node <agent_home>/skills/youtube-unavailable-finder/scripts/check_playlist.mjs \
   "https://www.youtube.com/playlist?list=<PLAYLIST_ID_1>" \
   "https://www.youtube.com/playlist?list=<PLAYLIST_ID_2>" --out result.json
 ```
@@ -172,7 +172,7 @@ To find out what a single dead YouTube video used to be, run the lookup script
 with one or more video IDs:
 
 ```bash
-python3 <agent_home>/skills/youtube-unavailable/scripts/wayback_titles.py <VIDEO_ID>
+python3 <agent_home>/skills/youtube-unavailable-finder/scripts/wayback_titles.py <VIDEO_ID>
 ```
 
 It prints one JSON line per video with the archived title, the uploader and a
@@ -268,8 +268,8 @@ pace.
 
 ## Files
 
-Paths are relative to the skill folder, `<agent_home>/skills/youtube-unavailable/`
-(in this repository, `skills/youtube-unavailable/`).
+Paths are relative to the skill folder, `<agent_home>/skills/youtube-unavailable-finder/`
+(in this repository, `skills/youtube-unavailable-finder/`).
 
 - `SKILL.md` — the full process the agent follows.
 - `scripts/check_playlist.mjs` — loads each playlist in full, play-tests every

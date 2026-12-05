@@ -1,5 +1,5 @@
 #!/bin/sh
-# Install the youtube-unavailable skill into an agent's skills folder:
+# Install the youtube-unavailable-finder skill into an agent's skills folder:
 # copy it there and install its one dependency.
 #
 # Usage: ./install.sh [<agent_home>/skills]
@@ -7,8 +7,8 @@
 # uses ~/.claude/skills, the folder of Claude Code, as its example default.
 set -eu
 
-SRC="$(cd "$(dirname "$0")" && pwd)/skills/youtube-unavailable"
-DEST="${1:-$HOME/.claude/skills}/youtube-unavailable"
+SRC="$(cd "$(dirname "$0")" && pwd)/skills/youtube-unavailable-finder"
+DEST="${1:-$HOME/.claude/skills}/youtube-unavailable-finder"
 
 for tool in node npm rsync; do
   command -v "$tool" >/dev/null 2>&1 || { echo "$tool is required, and was not found." >&2; exit 1; }
