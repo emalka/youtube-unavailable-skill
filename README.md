@@ -262,6 +262,12 @@ pace.
   tested", never as dead. Run the check again for those. If more than one
   entry in five of a playlist gets no answer, that playlist is reported as
   not checked instead of getting a partial result.
+- Titles in Hebrew, Arabic or Persian appear with their letters reversed in
+  terminals that do not lay out right-to-left text, such as Warp or the
+  VS Code terminal. The skill tells the agent to write such titles already
+  reversed for those terminals, so they read correctly on screen. Text copied
+  from such a report pastes backwards; ask the agent for the title in its
+  normal order when you need to copy it.
 - The skill reads YouTube's pages as they were built in December 2026. If
   YouTube changes its page layout, the scripts in `scripts/lib/` may need
   updating.

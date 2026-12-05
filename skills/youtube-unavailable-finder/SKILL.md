@@ -392,6 +392,50 @@ report only for the playlists that have failed or untested entries.
 If no checked playlist has failed or untested entries, the overview and that
 sentence are the whole report.
 
+### Titles in right-to-left languages
+
+Hebrew, Arabic and Persian titles are stored in reading order (first letter
+first) and rely on the program that shows them to lay them out from right to
+left. Many terminals do not do that, and there the letters of every such
+title appear reversed. Marking the text with direction marks (U+200F) or
+keeping it apart from Latin text does not help: the terminal ignores both.
+
+When the report contains such a title and is shown in a terminal:
+
+1. Find out which terminal it is, for example from the `TERM_PROGRAM`
+   environment variable.
+   - No right-to-left layout: Warp, the VS Code integrated terminal, Ghostty,
+     WezTerm, Alacritty, Windows Terminal. Only Warp was seen in testing; the
+     others are listed from other people's reports.
+   - Does its own layout: GNOME Terminal and other VTE terminals, Konsole.
+     Apple Terminal and iTerm2 are reported both ways, depending on version
+     and settings.
+   - If the terminal is unknown or reported both ways, show one title and ask
+     the user whether it reads correctly before writing the tables.
+2. For a terminal without right-to-left layout, write each right-to-left run
+   in visual order: reverse it character by character and swap `(` with `)`
+   and `[` with `]`. A run is the right-to-left words together with the
+   spaces and punctuation between them, so "performer - song" is reversed as
+   one piece and reads correctly from the right. Latin words and numbers
+   inside a mixed line keep their own order and their place.
+3. Do the reversal with a script, not by hand. For a title that is entirely
+   right-to-left:
+
+   ```bash
+   python3 -c "import sys; print(sys.argv[1][::-1].translate(str.maketrans('()[]', ')(][')))" "<title>"
+   ```
+
+4. For a terminal that does its own layout, write the text unchanged.
+   Reversing it there flips it a second time.
+
+Visual order is for the screen only. Text copied from such a report pastes
+backwards, so tell the user, and give the title in its normal order whenever
+it will be copied, searched for or written to a file. Compare titles for the
+duplicate check in their normal order, before any reversal.
+
+A report shown outside a terminal, such as a web page or a document, needs no
+reversal.
+
 ## Known limits
 
 - The Private category has not been observed in testing yet; its rule is based
@@ -412,6 +456,10 @@ sentence are the whole report.
   more requests and meets it more often.
 - The `playback_error` and `members_only` rules are based on YouTube's usual
   wording and have not been seen in testing.
+- Right-to-left titles were seen in one terminal only (Warp, Hebrew). The
+  visual-order rule has not been tried on a line that mixes Hebrew with Latin
+  words, or on Arabic, whose letters also change shape when joined and may
+  look wrong once reversed.
 - The selectors and labels reflect YouTube's page structure in December 2026.
   If the command reports a load error, inspect the page before concluding
   anything about the playlist.
