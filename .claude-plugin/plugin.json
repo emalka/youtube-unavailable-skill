@@ -1,0 +1,9 @@
+{
+  "name": "youtube-unavailable",
+  "version": "2.1.0",
+  "description": "Find the videos in YouTube playlists that no longer play and identify which song each one was",
+  "author": { "name": "Eli Malka" },
+  "repository": "https://github.com/emalka/youtube-unavailable-skill",
+  "license": "MIT",
+  "keywords": ["youtube", "playlist", "skill"]
+}
