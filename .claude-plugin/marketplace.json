@@ -1,5 +1,5 @@
 {
-  "name": "youtube-unavailable-skill",
+  "name": "youtube-unavailable-finder",
   "description": "A skill that finds the dead videos in YouTube playlists and identifies the songs behind them",
   "owner": { "name": "Eli Malka" },
   "plugins": [

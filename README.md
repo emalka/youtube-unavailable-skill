@@ -59,7 +59,7 @@ There are three ways to install. Use the one that fits your agent.
 should get the skill and copies it to the right folder:
 
 ```bash
-npx skills add emalka/youtube-unavailable-skill
+npx skills add emalka/youtube-unavailable-finder
 ```
 
 **2. The install script, for any agent.** Clone the repository and run the
@@ -67,8 +67,8 @@ script with your agent's skills folder. It copies the skill there and installs
 the dependency:
 
 ```bash
-git clone https://github.com/emalka/youtube-unavailable-skill.git
-cd youtube-unavailable-skill
+git clone https://github.com/emalka/youtube-unavailable-finder.git
+cd youtube-unavailable-finder
 ./install.sh <agent_home>/skills
 ```
 
@@ -79,8 +79,8 @@ also what the script uses when you give no argument.
 plugin marketplace. Inside Claude Code:
 
 ```
-/plugin marketplace add emalka/youtube-unavailable-skill
-/plugin install youtube-unavailable@youtube-unavailable-skill
+/plugin marketplace add emalka/youtube-unavailable-finder
+/plugin install youtube-unavailable@youtube-unavailable-finder
 ```
 
 To install by hand, copy the `skills/youtube-unavailable` folder to
